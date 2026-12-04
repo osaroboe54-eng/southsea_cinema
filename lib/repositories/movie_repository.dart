@@ -41,6 +41,7 @@ class MovieRepository {
   Future<List<Movie>> loadMovies() async {
     final String jsonString = await rootBundle.loadString(
       'assets/data/movies.json',
+      cache: false,
     );
     return parseMovies(jsonString);
   }
